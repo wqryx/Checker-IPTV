@@ -1,0 +1,46 @@
+<!doctype html>
+<html lang="es">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>IPTV Xtream Checker</title>
+    <link rel="stylesheet" href="./styles.css" />
+  </head>
+  <body>
+    <main class="app">
+      <section class="hero">
+        <div class="badge">Validador IPTV / Xtream</div>
+        <h1>Checker web para listas IPTV</h1>
+        <p>
+          Pega una configuración JSON con formato Xtream para validar sus campos y generar enlaces útiles de acceso.
+        </p>
+      </section>
+
+      <section class="panel grid">
+        <div class="card editor-card">
+          <div class="card-header">
+            <h2>Entrada JSON</h2>
+          </div>
+          <textarea id="jsonInput" spellcheck="false" placeholder="Pega una o varias configuraciones JSON. Puedes usar un array JSON o una configuración por línea."></textarea>
+          <div class="actions">
+            <button id="checkButton" type="button" class="primary">Validar</button>
+            <button id="clearButton" type="button" class="secondary">Limpiar</button>
+          </div>
+        </div>
+
+        <div class="card result-card">
+          <h2>Resultado</h2>
+          <div id="status" class="status muted">Esperando validación...</div>
+          <div id="details" class="details"></div>
+        </div>
+      </section>
+
+      <section class="card output-card">
+        <h2>Comprobación y URLs</h2>
+        <div id="urls" class="urls muted">Cuando el formato sea correcto, aquí aparecerán las comprobaciones y URLs.</div>
+      </section>
+    </main>
+
+    <script src="./script.js"></script>
+  </body>
+</html>
