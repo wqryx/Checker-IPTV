@@ -213,6 +213,48 @@ textarea:focus {
   margin-top: 1rem;
 }
 
+.url-checker-card {
+  margin-top: 1rem;
+}
+
+.url-results {
+  display: grid;
+  gap: 0.75rem;
+  margin-top: 1rem;
+}
+
+.url-result-row {
+  display: grid;
+  grid-template-columns: auto 1fr auto auto;
+  gap: 0.75rem;
+  align-items: center;
+  border: 1px solid rgba(148, 163, 184, 0.13);
+  border-radius: 0.9rem;
+  padding: 0.85rem;
+  background: rgba(2, 6, 23, 0.42);
+}
+
+.url-label {
+  color: #93c5fd;
+  font-size: 0.82rem;
+  font-weight: 800;
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+  white-space: nowrap;
+}
+
+.url-display {
+  overflow-wrap: anywhere;
+  color: #e2e8f0;
+  font-size: 0.9rem;
+}
+
+.url-status {
+  font-size: 0.9rem;
+  font-weight: 600;
+  white-space: nowrap;
+}
+
 .urls {
   display: grid;
   gap: 0.75rem;
@@ -247,5 +289,10 @@ textarea:focus {
 
   button {
     width: 100%;
+  }
+
+  .url-result-row {
+    grid-template-columns: 1fr;
+    gap: 0.5rem;
   }
 }

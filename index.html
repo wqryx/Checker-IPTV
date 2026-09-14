@@ -39,6 +39,18 @@
         <h2>Comprobación y URLs</h2>
         <div id="urls" class="urls muted">Cuando el formato sea correcto, aquí aparecerán las comprobaciones y URLs.</div>
       </section>
+
+      <section class="card url-checker-card">
+        <div class="card-header">
+          <h2>Comprobador de URLs</h2>
+        </div>
+        <textarea id="urlInput" spellcheck="false" placeholder="Pega una o varias URLs (una por línea) para comprobarlas directamente."></textarea>
+        <div class="actions">
+          <button id="checkUrlsButton" type="button" class="primary">Comprobar URLs</button>
+          <button id="clearUrlsButton" type="button" class="secondary">Limpiar</button>
+        </div>
+        <div id="urlResults" class="url-results muted">Los resultados de las comprobaciones aparecerán aquí.</div>
+      </section>
     </main>
 
     <script src="./script.js"></script>

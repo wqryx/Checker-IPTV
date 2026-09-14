@@ -5,6 +5,11 @@ const statusBox = document.querySelector("#status");
 const detailsBox = document.querySelector("#details");
 const urlsBox = document.querySelector("#urls");
 
+const urlInput = document.querySelector("#urlInput");
+const checkUrlsButton = document.querySelector("#checkUrlsButton");
+const clearUrlsButton = document.querySelector("#clearUrlsButton");
+const urlResultsBox = document.querySelector("#urlResults");
+
 function normalizeBoolean(value) {
   if (value === true || value === "true") {
     return true;
@@ -307,3 +312,90 @@ clearButton.addEventListener("click", () => {
 });
 
 checkButton.addEventListener("click", checkInput);
+
+function parseUrls(value) {
+  const trimmed = value.trim();
+
+  if (!trimmed) {
+    return { errors: ["Pega al menos una URL."], urls: [] };
+  }
+
+  const lines = trimmed.split(/\r?\n/).map((line) => line.trim()).filter(Boolean);
+  const validUrls = [];
+  const errors = [];
+
+  lines.forEach((line, index) => {
+    try {
+      const url = new URL(line);
+      if (!["http:", "https:"].includes(url.protocol)) {
+        errors.push(`Línea ${index + 1}: Solo se permiten URLs http o https.`);
+      } else {
+        validUrls.push(line);
+      }
+    } catch {
+      errors.push(`Línea ${index + 1}: URL no válida.`);
+    }
+  });
+
+  return { errors, urls: validUrls };
+}
+
+function renderUrlResults(results) {
+  urlResultsBox.className = "url-results";
+  urlResultsBox.innerHTML = "";
+
+  results.forEach((result, index) => {
+    const row = document.createElement("div");
+    row.className = "url-result-row";
+
+    const label = document.createElement("div");
+    label.className = "url-label";
+    label.textContent = `URL ${index + 1}`;
+
+    const urlDisplay = document.createElement("div");
+    urlDisplay.className = "url-display";
+    urlDisplay.textContent = result.url;
+
+    const status = document.createElement("div");
+    status.className = "url-status muted";
+    status.textContent = "Pendiente";
+
+    const checkButton = document.createElement("button");
+    checkButton.className = "copy-button";
+    checkButton.type = "button";
+    checkButton.textContent = "Comprobar";
+    checkButton.addEventListener("click", () => {
+      testConnection(result.url, status);
+    });
+
+    row.append(label, urlDisplay, status, checkButton);
+    urlResultsBox.appendChild(row);
+  });
+}
+
+function checkUrls() {
+  const parsed = parseUrls(urlInput.value);
+
+  if (parsed.errors.length && parsed.urls.length === 0) {
+    urlResultsBox.className = "url-results muted";
+    urlResultsBox.innerHTML = parsed.errors.map((error) => `<div class="detail-row"><span class="value">${error}</span></div>`).join("");
+    return;
+  }
+
+  if (parsed.urls.length === 0) {
+    urlResultsBox.className = "url-results muted";
+    urlResultsBox.textContent = "No se encontraron URLs válidas.";
+    return;
+  }
+
+  const results = parsed.urls.map((url) => ({ url }));
+  renderUrlResults(results);
+}
+
+clearUrlsButton.addEventListener("click", () => {
+  urlInput.value = "";
+  urlResultsBox.className = "url-results muted";
+  urlResultsBox.textContent = "Los resultados de las comprobaciones aparecerán aquí.";
+});
+
+checkUrlsButton.addEventListener("click", checkUrls);
